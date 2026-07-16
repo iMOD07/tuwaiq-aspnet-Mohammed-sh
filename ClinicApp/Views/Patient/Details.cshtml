@@ -1,0 +1,41 @@
+@model PatientReadVM
+@using ClinicApp.Models
+
+@{
+    ViewData["Title"] = Model.FullName;
+    ViewData["Sub"] = $"Patient #{Model.Id}";
+    var frontDesk = User.IsInRole(DbSeeder.AdminRole) || User.IsInRole(DbSeeder.ReceptionistRole);
+}
+
+@section PageActions {
+    @if (frontDesk) {
+        <a class="btn btn-secondary" asp-action="Update" asp-route-id="@Model.Id">Update</a>
+    }
+}
+
+<div class="panel form-page">
+    <div class="panel-head"><i class="bi bi-person-vcard"></i> Patient record</div>
+    <div class="panel-pad">
+        <dl class="facts row">
+            <dt class="col-4">Name</dt>
+            <dd class="col-8">@Model.FullName</dd>
+
+            <dt class="col-4">Age</dt>
+            <dd class="col-8 data">@Model.Age</dd>
+
+            <dt class="col-4">National ID</dt>
+            <dd class="col-8 data">@Model.NationalId</dd>
+
+            <dt class="col-4">Phone</dt>
+            <dd class="col-8 data">@Model.PhoneNumber</dd>
+
+            <dt class="col-4">Email</dt>
+            <dd class="col-8">@Model.Email</dd>
+
+            <dt class="col-4">Born</dt>
+            <dd class="col-8 data">@Model.FormattedDateOfBirth</dd>
+        </dl>
+    </div>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-action="Index">Back to patients</a>

@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "No access";
+}
+
+<div class="panel panel-pad" style="max-width:520px">
+    <h6 class="section"><i class="bi bi-shield-lock"></i> Not allowed</h6>
+    <p style="font-size:.9rem">
+        Your role doesn't have permission for this page. If you think it should,
+        ask an administrator to check your role under <strong>Users</strong>.
+    </p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to dashboard</a>
+</div>

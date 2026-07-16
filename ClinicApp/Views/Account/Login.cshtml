@@ -1,0 +1,115 @@
+@model LoginVM
+
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in - ClinicApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body { margin-bottom: 0; }
+
+        .signin {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .signin-box { width: 100%; max-width: 380px; }
+
+        .mark {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: .35rem;
+        }
+
+        .mark i { color: var(--brand); font-size: 1.3rem; }
+
+        .signin h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -.02em;
+            margin: 1.75rem 0 .3rem;
+        }
+
+        .signin .lede { color: var(--ink-2); font-size: .87rem; margin-bottom: 1.25rem; }
+
+        .demo {
+            margin-top: 1.25rem;
+            border-top: 1px solid var(--line);
+            padding-top: 1rem;
+        }
+
+        .demo table { width: 100%; font-size: .8rem; }
+        .demo td { padding: .22rem 0; }
+        .demo td:first-child { color: var(--ink-3); }
+        .demo td:last-child { font-family: var(--mono); text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="signin">
+        <div class="signin-box">
+
+            <div class="mark">
+                <i class="bi bi-clipboard2-pulse"></i>
+                ClinicApp
+            </div>
+
+            <div class="panel panel-pad">
+                <h1 style="margin-top:.25rem">Sign in</h1>
+                <p class="lede">Appointment management for the clinic.</p>
+
+                <form asp-action="Login" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="form-floating mb-2">
+                        <input asp-for="UserName" class="form-control" placeholder="Username" autofocus />
+                        <label asp-for="UserName"></label>
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-2">
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Password" />
+                        <label asp-for="Password"></label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label" style="font-size:.85rem"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Sign in</button>
+                </form>
+
+                <div class="demo">
+                    <div class="label" style="margin-bottom:.4rem">Demo accounts</div>
+                    <table>
+                        <tr><td>Administrator</td><td>admin / Admin@@123</td></tr>
+                        <tr><td>Receptionist</td><td>reception / Reception@@123</td></tr>
+                        <tr><td>Doctor</td><td>ahmed / Doctor@@123</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

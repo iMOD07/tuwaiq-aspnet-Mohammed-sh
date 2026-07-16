@@ -1,0 +1,35 @@
+@model SettingEditVM
+
+@{
+    ViewData["Title"] = "Update setting";
+    ViewData["Sub"] = Model.Key;
+}
+
+<div class="panel panel-pad form-page">
+    <form asp-action="Update" asp-route-id="@Model.Id" method="post">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-floating mb-3">
+            <input class="form-control" value="@Model.Key" placeholder="Key" disabled />
+            <label>Setting</label>
+        </div>
+
+        <div class="form-floating mb-2">
+            <input asp-for="Value" class="form-control" placeholder="Value" />
+            <label asp-for="Value"></label>
+            <span asp-validation-for="Value" class="text-danger"></span>
+        </div>
+
+        <div class="form-text mb-3">@Model.Description</div>
+
+        <button type="submit" class="btn btn-primary">Save setting</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

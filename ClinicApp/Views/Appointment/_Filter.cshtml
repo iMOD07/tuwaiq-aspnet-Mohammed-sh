@@ -1,0 +1,47 @@
+@model AppointmentFilterVM
+@using ClinicApp.Models
+
+<form id="appointment-filter-form" class="filters">
+    <div class="row g-2">
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="PatientName" class="form-control" placeholder="Patient" />
+                <label asp-for="PatientName"></label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="DoctorName" class="form-control" placeholder="Doctor" />
+                <label asp-for="DoctorName"></label>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-floating mb-3">
+                <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<AppointmentStatus>()">
+                    <option value="">Any</option>
+                </select>
+                <label asp-for="Status"></label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="DateFrom" class="form-control" type="date" />
+                <label asp-for="DateFrom"></label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="DateTo" class="form-control" type="date" />
+                <label asp-for="DateTo"></label>
+            </div>
+        </div>
+
+        <input asp-for="Page" class="visually-hidden" />
+
+        <div class="col-sm-auto mb-3">
+            <button type="submit" class="btn btn-secondary" style="height:calc(3.5rem + 2px)">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>

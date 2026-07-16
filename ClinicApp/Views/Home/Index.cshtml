@@ -1,0 +1,85 @@
+@model DashboardVM
+@using ClinicApp.Models
+
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Sub"] = DateTime.Now.ToString("dddd, dd MMMM yyyy");
+
+    var isDoctor = User.IsInRole(DbSeeder.DoctorRole);
+    var frontDesk = User.IsInRole(DbSeeder.AdminRole) || User.IsInRole(DbSeeder.ReceptionistRole);
+}
+
+@if (Model.DoctorProfileMissing) {
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>
+            This account isn't linked to a doctor profile, so <strong>My appointments</strong> will stay empty.
+            An administrator can link it from <strong>Users &rarr; Update</strong>.
+        </span>
+    </div>
+}
+
+<div class="row g-3">
+
+    @if (isDoctor) {
+        <div class="col-6 col-md-3">
+            <div class="tile lead-tile">
+                <div class="label">My upcoming</div>
+                <p class="n">@Model.MyUpcoming</p>
+            </div>
+        </div>
+    }
+
+    <div class="col-6 col-md-3">
+        <div class="tile @(frontDesk ? "lead-tile" : "")">
+            <div class="label">Today</div>
+            <p class="n">@Model.TodayAppointments</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="tile">
+            <div class="label">Scheduled</div>
+            <p class="n">@Model.ScheduledAppointments</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="tile">
+            <div class="label">Doctors</div>
+            <p class="n">@Model.TotalDoctors</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="tile">
+            <div class="label">Patients</div>
+            <p class="n">@Model.TotalPatients</p>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h6 class="section"><i class="bi bi-lightning-charge"></i> Quick actions</h6>
+
+<div class="d-flex flex-wrap gap-2">
+    @if (frontDesk) {
+        <a class="btn btn-primary" asp-controller="Appointment" asp-action="Add">
+            <i class="bi bi-plus-lg"></i> Book appointment
+        </a>
+        <a class="btn btn-secondary" asp-controller="Appointment" asp-action="Today">Today's schedule</a>
+        <a class="btn btn-secondary" asp-controller="Patient" asp-action="Add">Register patient</a>
+    }
+
+    @if (isDoctor) {
+        <a class="btn btn-primary" asp-controller="Appointment" asp-action="My">
+            <i class="bi bi-calendar-check"></i> My appointments
+        </a>
+    }
+
+    @if (User.IsInRole(DbSeeder.AdminRole)) {
+        <a class="btn btn-secondary" asp-controller="User" asp-action="Add">Create user</a>
+        <a class="btn btn-secondary" asp-controller="Setting" asp-action="Index">System settings</a>
+    }
+</div>

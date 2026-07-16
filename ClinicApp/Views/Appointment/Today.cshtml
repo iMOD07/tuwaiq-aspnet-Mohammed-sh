@@ -1,0 +1,14 @@
+@model List<AppointmentReadVM>
+
+@{
+    ViewData["Title"] = "Today's schedule";
+    ViewData["Sub"] = ViewData["Today"];
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="Add">
+        <i class="bi bi-plus-lg"></i> Book appointment
+    </a>
+}
+
+<partial name="_AppointmentTable" model="@Model" />

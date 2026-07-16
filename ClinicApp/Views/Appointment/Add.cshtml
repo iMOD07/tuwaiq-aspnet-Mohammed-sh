@@ -1,0 +1,53 @@
+@model AppointmentCreateVM
+
+@{
+    ViewData["Title"] = "Book an appointment";
+    ViewData["Sub"] = "Checked against the clinic's working hours and holidays";
+}
+
+<div class="panel panel-pad form-page wide">
+    <form asp-action="Add" method="post">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-floating mb-3">
+                    <select asp-for="PatientId" class="form-select" asp-items="Model.Patients">
+                        <option value="0">Choose a patient…</option>
+                    </select>
+                    <label asp-for="PatientId"></label>
+                    <span asp-validation-for="PatientId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating mb-3">
+                    <select asp-for="DoctorId" class="form-select" asp-items="Model.Doctors">
+                        <option value="0">Choose a doctor…</option>
+                    </select>
+                    <label asp-for="DoctorId"></label>
+                    <span asp-validation-for="DoctorId" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="AllocationDate" class="form-control" type="datetime-local" />
+            <label asp-for="AllocationDate"></label>
+            <span asp-validation-for="AllocationDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Reason" class="form-control" placeholder="Reason" />
+            <label asp-for="Reason"></label>
+            <span asp-validation-for="Reason" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book appointment</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

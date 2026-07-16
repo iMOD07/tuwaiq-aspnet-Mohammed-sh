@@ -1,0 +1,123 @@
+@model AppointmentDetailsVM
+@using ClinicApp.Models
+
+@{
+    var a = Model.Appointment;
+    var p = Model.Patient;
+
+    ViewData["Title"] = $"{p.FullName} — {a.FormattedTime}";
+    ViewData["Sub"] = $"{a.FormattedDate} with {a.DoctorName}";
+}
+
+@section PageActions {
+    <span class="status @a.StatusCss" style="font-size:.8rem;padding:.35rem .8rem">@a.Status</span>
+}
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="panel h-100">
+            <div class="panel-head"><i class="bi bi-calendar-event"></i> Appointment</div>
+            <div class="panel-pad">
+                <dl class="facts row">
+                    <dt class="col-5">Date</dt>
+                    <dd class="col-7 data">@a.FormattedDate</dd>
+
+                    <dt class="col-5">Time</dt>
+                    <dd class="col-7 data">@a.FormattedTime</dd>
+
+                    <dt class="col-5">Doctor</dt>
+                    <dd class="col-7">@a.DoctorName</dd>
+
+                    <dt class="col-5">Reason</dt>
+                    <dd class="col-7">@(string.IsNullOrWhiteSpace(a.Reason) ? "—" : a.Reason)</dd>
+
+                    <dt class="col-5">Reference</dt>
+                    <dd class="col-7 data">#@a.Id</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story D2 : patient info for the doctor -->
+    <div class="col-md-6">
+        <div class="panel h-100">
+            <div class="panel-head"><i class="bi bi-person-vcard"></i> Patient</div>
+            <div class="panel-pad">
+                <dl class="facts row">
+                    <dt class="col-5">Name</dt>
+                    <dd class="col-7">@p.FullName</dd>
+
+                    <dt class="col-5">Age</dt>
+                    <dd class="col-7 data">@p.Age</dd>
+
+                    <dt class="col-5">National ID</dt>
+                    <dd class="col-7 data">@p.NationalId</dd>
+
+                    <dt class="col-5">Phone</dt>
+                    <dd class="col-7 data">@p.PhoneNumber</dd>
+
+                    <dt class="col-5">Email</dt>
+                    <dd class="col-7">@p.Email</dd>
+
+                    <dt class="col-5">Born</dt>
+                    <dd class="col-7 data">@p.FormattedDateOfBirth</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.CanEditClinical) {
+    <hr />
+
+    <!-- Story D4 : update status -->
+    <h6 class="section"><i class="bi bi-check2-square"></i> Close out this visit</h6>
+    <div class="d-flex gap-2 mb-4">
+        <form asp-action="UpdateStatus" asp-route-id="@a.Id" method="post">
+            <input type="hidden" name="status" value="@AppointmentStatus.Completed" />
+            <button type="submit" class="btn btn-success">Mark completed</button>
+        </form>
+        <form asp-action="UpdateStatus" asp-route-id="@a.Id" method="post">
+            <input type="hidden" name="status" value="@AppointmentStatus.Missed" />
+            <button type="submit" class="btn btn-warning">Mark missed</button>
+        </form>
+    </div>
+
+    <!-- Story D3 : add visit note -->
+    <h6 class="section"><i class="bi bi-journal-medical"></i> Add a visit note</h6>
+    <form asp-action="AddNote" asp-route-id="@a.Id" method="post" class="mb-4">
+        <div class="mb-2">
+            <textarea name="note" class="form-control" rows="3" maxlength="2000"
+                      placeholder="Findings, diagnosis, follow-up…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Save note</button>
+    </form>
+}
+
+<hr />
+
+<h6 class="section"><i class="bi bi-journals"></i> Visit notes <span class="label">@Model.Notes.Count</span></h6>
+
+@if (Model.Notes.Count == 0) {
+    <div class="panel panel-pad empty" style="padding:2rem !important">
+        No notes on this visit yet.
+    </div>
+}
+else {
+    @foreach (var n in Model.Notes) {
+        <div class="note">
+            <div class="when">@n.FormattedCreatedAt</div>
+            <p>@n.Note</p>
+        </div>
+    }
+}
+
+<hr />
+
+@if (User.IsInRole(DbSeeder.DoctorRole)) {
+    <a class="btn btn-secondary" asp-action="My">Back to my appointments</a>
+}
+else {
+    <a class="btn btn-secondary" asp-action="Index">Back to appointments</a>
+}

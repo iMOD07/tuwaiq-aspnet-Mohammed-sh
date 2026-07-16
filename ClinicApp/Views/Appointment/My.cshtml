@@ -1,0 +1,34 @@
+@model List<AppointmentReadVM>
+
+@{
+    ViewData["Title"] = "My appointments";
+
+    var noProfile = ViewData["NoProfile"] as bool? == true;
+    var showingAll = ViewData["ShowingAll"] as bool? ?? false;
+
+    if (!noProfile) {
+        ViewData["Sub"] = showingAll ? "Every appointment assigned to you" : "Scheduled, from today onwards";
+    }
+}
+
+@section PageActions {
+    @if (!noProfile) {
+        <div class="btn-group">
+            <a class="btn btn-sm @(showingAll ? "btn-secondary" : "btn-primary")" asp-action="My" asp-route-all="false">Upcoming</a>
+            <a class="btn btn-sm @(showingAll ? "btn-primary" : "btn-secondary")" asp-action="My" asp-route-all="true">All</a>
+        </div>
+    }
+}
+
+@if (noProfile) {
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>
+            This account isn't linked to a doctor profile, so there's nothing to show.
+            An administrator can link it from <strong>Users &rarr; Update</strong>.
+        </span>
+    </div>
+}
+else {
+    <partial name="_AppointmentTable" model="@Model" />
+}

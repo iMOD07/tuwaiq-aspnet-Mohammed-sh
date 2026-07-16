@@ -1,0 +1,28 @@
+@model AppointmentFilteredListVM
+
+@{
+    ViewData["Title"] = "Appointments";
+    ViewData["Sub"] = $"{Model.Filter.TotalRows} in total";
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="Add">
+        <i class="bi bi-plus-lg"></i> Book appointment
+    </a>
+}
+
+<partial name="_Filter" model="@Model.Filter" />
+
+<partial name="_AppointmentTable" model="@Model.Appointments" />
+
+<partial name="_Pagination" model="@Model.Filter" />
+
+@section Scripts {
+    <script>
+        $(".js-page-link").on("click", function () {
+            const page = $(this).data("page");
+            $("#appointment-filter-form #Page").val(page);
+            $("#appointment-filter-form").submit();
+        });
+    </script>
+}

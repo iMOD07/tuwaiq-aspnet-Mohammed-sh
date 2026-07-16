@@ -1,0 +1,67 @@
+@model List<AppointmentReadVM>
+@using ClinicApp.Models
+
+@{
+    var frontDesk = User.IsInRole(DbSeeder.AdminRole) || User.IsInRole(DbSeeder.ReceptionistRole);
+}
+
+<div class="table-wrap">
+    <table class="table daybook">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th></th>
+                <th class="text-end"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0) {
+                <tr>
+                    <td colspan="7" class="empty">
+                        Nothing scheduled here yet.
+                    </td>
+                </tr>
+            }
+
+            @foreach (var a in Model) {
+                <tr class="@a.StatusCss">
+                    <td>
+                        @a.FormattedTime
+                        <span class="date">@a.FormattedDate</span>
+                    </td>
+                    <td>
+                        <a asp-controller="Patient" asp-action="Details" asp-route-id="@a.PatientId">@a.PatientName</a>
+                    </td>
+                    <td>@a.DoctorName</td>
+                    <td>@(string.IsNullOrWhiteSpace(a.Reason) ? "—" : a.Reason)</td>
+                    <td><span class="status @a.StatusCss">@a.Status</span></td>
+                    <td>
+                        @if (a.NotesCount > 0) {
+                            <span class="label" title="@a.NotesCount visit note(s)">
+                                <i class="bi bi-journal-text"></i> @a.NotesCount
+                            </span>
+                        }
+                    </td>
+                    <td class="text-nowrap text-end">
+                        <a class="btn btn-sm btn-secondary" asp-controller="Appointment" asp-action="Details" asp-route-id="@a.Id">Open</a>
+
+                        @if (frontDesk) {
+                            <a class="btn btn-sm btn-secondary" asp-controller="Appointment" asp-action="Update" asp-route-id="@a.Id">Reschedule</a>
+
+                            @if (a.Status == AppointmentStatus.Scheduled) {
+                                <form asp-controller="Appointment" asp-action="Cancel" asp-route-id="@a.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Cancel the appointment for @a.PatientName at @a.FormattedTime on @a.FormattedDate?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                </form>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

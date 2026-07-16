@@ -1,0 +1,38 @@
+@model DoctorFilterVM
+
+<form id="doctor-filter-form" class="filters">
+    <div class="row g-2">
+        <div class="col-sm-5">
+            <div class="form-floating mb-3">
+                <input asp-for="Name" class="form-control" placeholder="Name" />
+                <label asp-for="Name"></label>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-floating mb-3">
+                <input asp-for="Id" class="form-control" type="text" placeholder="Id" />
+                <label asp-for="Id"></label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="HireDateStart" class="form-control" type="date" />
+                <label asp-for="HireDateStart"></label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating mb-3">
+                <input asp-for="HireDateEnd" class="form-control" type="date" />
+                <label asp-for="HireDateEnd"></label>
+            </div>
+        </div>
+
+        <input asp-for="Page" class="visually-hidden" />
+
+        <div class="col-sm-auto mb-3">
+            <button type="submit" class="btn btn-secondary" style="height:calc(3.5rem + 2px)">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>

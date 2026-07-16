@@ -1,0 +1,84 @@
+@model PatientFilteredListVM
+@using ClinicApp.Models
+
+@{
+    ViewData["Title"] = "Patients";
+    ViewData["Sub"] = $"{Model.Filter.TotalRows} registered";
+    var frontDesk = User.IsInRole(DbSeeder.AdminRole) || User.IsInRole(DbSeeder.ReceptionistRole);
+    var isAdmin = User.IsInRole(DbSeeder.AdminRole);
+}
+
+@section PageActions {
+    @if (frontDesk) {
+        <a class="btn btn-primary" asp-action="Add"><i class="bi bi-plus-lg"></i> Register patient</a>
+    }
+}
+
+@Html.AntiForgeryToken()
+
+<partial name="_Filter" model="@Model.Filter" />
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>National ID</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Born</th>
+                <th class="text-end"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Patients.Count == 0) {
+                <tr><td colspan="7" class="empty">No patients match that search.</td></tr>
+            }
+
+            @foreach (var p in Model.Patients) {
+                <tr>
+                    <td class="mono">@p.Id</td>
+                    <td><a asp-action="Details" asp-route-id="@p.Id">@p.FullName</a></td>
+                    <td class="mono">@p.NationalId</td>
+                    <td>@p.Email</td>
+                    <td class="mono">@p.PhoneNumber</td>
+                    <td class="mono">@p.FormattedDateOfBirth</td>
+                    <td class="text-nowrap text-end">
+                        @if (frontDesk) {
+                            <a class="btn btn-sm btn-secondary" asp-action="Update" asp-route-id="@p.Id">Update</a>
+                        }
+                        @if (isAdmin) {
+                            <button class="btn btn-sm btn-danger btn-js-delete" data-id="@p.Id">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="@Model.Filter" />
+
+@section Scripts {
+    <script>
+        $(".btn-js-delete").on("click", function () {
+            var id = $(this).data("id");
+            if (!confirm("Delete this patient? Their appointments go too.")) return;
+
+            $.ajax({
+                url: "/Patient/Delete/" + id,
+                type: "POST",
+                headers: { "RequestVerificationToken": $("input[name='__RequestVerificationToken']").val() },
+                success: () => { $(this).parents("tr").remove(); },
+                error: () => { alert("Couldn't delete that patient."); }
+            });
+        });
+
+        $(".js-page-link").on("click", function () {
+            const page = $(this).data("page");
+            $("#patient-filter-form #Page").val(page);
+            $("#patient-filter-form").submit();
+        });
+    </script>
+}

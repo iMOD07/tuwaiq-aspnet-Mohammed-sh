@@ -1,0 +1,692 @@
+/* ============================================================
+   Clinic Appointment Management — design system
+   ------------------------------------------------------------
+   Type   : IBM Plex Sans (UI) + IBM Plex Mono (time, IDs, counts)
+   Idea   : the appointment list is a day-book. Every row is railed
+            in its status colour and every time is monospaced, so
+            the day scans as a vertical timeline.
+   Rule   : one solid fill per screen (the primary action).
+            Status pills are soft — they never compete with a button.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --ink: #16231E;
+    --ink-2: #5A6B64;
+    --ink-3: #8A9992;
+    --surface: #F6F8F7;
+    --card: #FFFFFF;
+    --line: #E3E8E5;
+    --line-2: #F0F3F1;
+
+    --brand: #12604E;
+    --brand-ink: #0D4A3C;
+    --brand-soft: #E7F1EC;
+
+    --sched: #1F5FA8;
+    --sched-soft: #E9F0F8;
+    --done: #12604E;
+    --done-soft: #E7F1EC;
+    --missed: #8A5A06;
+    --missed-soft: #FAF1E0;
+    --cancel: #6E7A75;
+    --cancel-soft: #EDF0EF;
+    --danger: #A3312B;
+    --danger-soft: #FBEDEC;
+
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+    --r: 6px;
+    --shadow: 0 1px 2px rgba(22,35,30,.04), 0 1px 3px rgba(22,35,30,.05);
+}
+
+/* ---------- base ---------- */
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    margin-bottom: 64px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--brand-ink);
+    text-decoration: underline;
+}
+
+/* mono for anything that is data, not prose */
+.mono, .time, code {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+
+code {
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: .84em;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar .navbar-brand {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.topbar .navbar-brand:hover {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+.topbar .navbar-brand i {
+    color: var(--brand);
+    font-size: 1.15rem;
+}
+
+.topbar .nav-link {
+    color: var(--ink-2);
+    font-size: .9rem;
+    font-weight: 500;
+    padding: 1rem .85rem;
+    border-bottom: 2px solid transparent;
+    transition: color .12s, border-color .12s;
+}
+
+.topbar .nav-link:hover {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.topbar .nav-link.is-active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .85rem;
+    color: var(--ink-2);
+}
+
+.who strong {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+/* ---------- page header ---------- */
+
+.page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.75rem 0 1.25rem;
+}
+
+.page-head h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+.page-head .sub {
+    font-size: .85rem;
+    color: var(--ink-2);
+    margin-top: .2rem;
+}
+
+/* ---------- surfaces ---------- */
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+}
+
+.panel-pad {
+    padding: 1.25rem;
+}
+
+.panel-head {
+    padding: .8rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.panel-head i {
+    color: var(--ink-3);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: .8rem 1.25rem;
+}
+
+/* ---------- stat tile (dashboard) ---------- */
+
+.tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.tile .n {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    margin: .35rem 0 0;
+}
+
+.tile.lead-tile {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 1px var(--brand), var(--shadow);
+}
+
+.tile.lead-tile .n {
+    color: var(--brand);
+}
+
+/* ---------- tables ---------- */
+
+.table {
+    --bs-table-bg: transparent;
+    margin: 0;
+    color: var(--ink);
+    font-size: .88rem;
+}
+
+.table > thead th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--line);
+    padding: .6rem .75rem;
+    white-space: nowrap;
+}
+
+.table > tbody td {
+    border-bottom: 1px solid var(--line-2);
+    padding: .7rem .75rem;
+    vertical-align: middle;
+}
+
+.table > tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table > tbody tr:hover {
+    background: #FAFBFA;
+}
+
+.table-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.empty {
+    text-align: center;
+    color: var(--ink-3);
+    padding: 2.5rem 1rem !important;
+    font-size: .88rem;
+}
+
+/* --- signature: the status rail + mono time --- */
+
+.daybook > tbody > tr > td:first-child {
+    border-left: 3px solid var(--line);
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.daybook > tbody > tr.st-scheduled > td:first-child { border-left-color: var(--sched); }
+.daybook > tbody > tr.st-completed > td:first-child { border-left-color: var(--done); }
+.daybook > tbody > tr.st-missed    > td:first-child { border-left-color: var(--missed); }
+.daybook > tbody > tr.st-cancelled > td:first-child { border-left-color: var(--cancel); }
+
+.daybook > tbody > tr > td.empty {
+    border-left: 0;
+    font-family: var(--sans);
+    font-weight: 400;
+}
+
+.daybook .date {
+    display: block;
+    font-family: var(--sans);
+    font-size: .74rem;
+    font-weight: 400;
+    color: var(--ink-3);
+    letter-spacing: 0;
+}
+
+.daybook .id {
+    font-family: var(--mono);
+    color: var(--ink-3);
+    font-size: .8rem;
+}
+
+/* ---------- status pill ---------- */
+
+.status {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 500;
+    padding: .2rem .55rem;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.st-scheduled { background: var(--sched-soft);  color: var(--sched); }
+.st-completed { background: var(--done-soft);   color: var(--done); }
+.st-missed    { background: var(--missed-soft); color: var(--missed); }
+.st-cancelled { background: var(--cancel-soft); color: var(--cancel); }
+.st-on        { background: var(--done-soft);   color: var(--done); }
+.st-off       { background: var(--cancel-soft); color: var(--cancel); }
+.st-role      { background: var(--brand-soft);  color: var(--brand-ink); }
+
+/* ---------- buttons ----------
+   Exactly one solid fill per screen. Everything else is quiet. */
+
+.btn {
+    font-size: .85rem;
+    font-weight: 500;
+    border-radius: var(--r);
+    padding: .42rem .85rem;
+    border: 1px solid transparent;
+    transition: background-color .12s, border-color .12s, color .12s;
+}
+
+.btn i {
+    font-size: .9em;
+}
+
+.btn-sm {
+    font-size: .8rem;
+    padding: .3rem .6rem;
+}
+
+.btn:focus, .btn:active:focus,
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 3px var(--brand-soft);
+    outline: none;
+    border-color: var(--brand);
+}
+
+/* the one solid fill */
+.btn-primary, .btn-success {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover, .btn-success:hover,
+.btn-primary:focus, .btn-success:focus,
+.btn-primary:active, .btn-success:active {
+    background: var(--brand-ink);
+    border-color: var(--brand-ink);
+    color: #fff;
+}
+
+/* quiet — the default for every secondary action */
+.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-warning {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink-2);
+}
+
+.btn-secondary:hover, .btn-outline-primary:hover,
+.btn-outline-secondary:hover, .btn-warning:hover,
+.btn-secondary:active, .btn-outline-primary:active,
+.btn-outline-secondary:active, .btn-warning:active {
+    background: #FAFBFA;
+    border-color: var(--ink-3);
+    color: var(--ink);
+}
+
+.btn-warning {
+    color: var(--missed);
+}
+
+.btn-warning:hover, .btn-warning:active {
+    background: var(--missed-soft);
+    border-color: var(--missed);
+    color: var(--missed);
+}
+
+/* destructive — text only until you mean it */
+.btn-danger {
+    background: transparent;
+    border-color: transparent;
+    color: var(--danger);
+}
+
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active {
+    background: var(--danger-soft);
+    border-color: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn-group .btn-primary + .btn-outline-primary,
+.btn-group .btn-outline-primary + .btn-primary {
+    border-left-color: var(--brand);
+}
+
+/* ---------- forms ---------- */
+
+.form-control, .form-select {
+    font-size: .88rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    color: var(--ink);
+    background-color: var(--card);
+}
+
+.form-control:disabled, .form-control[readonly] {
+    background: var(--surface);
+    color: var(--ink-2);
+}
+
+.form-control::placeholder {
+    color: var(--ink-3);
+}
+
+.form-floating > label {
+    color: var(--ink-3);
+    font-size: .88rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+.form-text {
+    color: var(--ink-3);
+    font-size: .78rem;
+}
+
+.text-danger {
+    color: var(--danger) !important;
+    font-size: .8rem;
+}
+
+/* datetime / date inputs read as data */
+input[type="date"], input[type="datetime-local"] {
+    font-family: var(--mono);
+    font-size: .84rem;
+}
+
+/* ---------- alerts ---------- */
+
+.alert {
+    border-radius: var(--r);
+    border: 1px solid transparent;
+    font-size: .87rem;
+    padding: .7rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.alert-success {
+    background: var(--brand-soft);
+    border-color: #C9E2D8;
+    color: var(--brand-ink);
+}
+
+.alert-danger {
+    background: var(--danger-soft);
+    border-color: #F0CFCC;
+    color: var(--danger);
+}
+
+.alert-warning {
+    background: var(--missed-soft);
+    border-color: #EBD9AE;
+    color: var(--missed);
+}
+
+.alert-info {
+    background: var(--sched-soft);
+    border-color: #CFE0F2;
+    color: var(--sched);
+}
+
+.alert-dismissible {
+    padding-right: 2.5rem;
+}
+
+/* ---------- description lists (details pages) ---------- */
+
+dl.facts {
+    margin: 0;
+    font-size: .88rem;
+}
+
+dl.facts dt {
+    font-weight: 400;
+    color: var(--ink-3);
+    padding: .4rem 0;
+    font-size: .82rem;
+}
+
+dl.facts dd {
+    margin: 0;
+    padding: .4rem 0;
+    font-weight: 500;
+}
+
+dl.facts dd.data {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- notes ---------- */
+
+.note {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brand);
+    border-radius: 0 var(--r) var(--r) 0;
+    background: var(--card);
+    padding: .75rem 1rem;
+    margin-bottom: .5rem;
+}
+
+.note .when {
+    font-family: var(--mono);
+    font-size: .74rem;
+    color: var(--ink-3);
+    margin-bottom: .3rem;
+}
+
+.note p {
+    margin: 0;
+    font-size: .88rem;
+    white-space: pre-wrap;
+}
+
+/* ---------- pagination ---------- */
+
+.pagination {
+    margin: 1rem 0 0;
+    gap: .25rem;
+}
+
+.page-link {
+    border: 1px solid var(--line);
+    border-radius: var(--r) !important;
+    color: var(--ink-2);
+    font-size: .82rem;
+    font-family: var(--mono);
+    padding: .3rem .65rem;
+    background: var(--card);
+}
+
+.page-link:hover {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--ink-3);
+}
+
+.page-item.active .page-link {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.page-item.disabled .page-link {
+    color: var(--ink-3);
+    background: var(--surface);
+    opacity: .6;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 64px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    font-size: .8rem;
+    color: var(--ink-3);
+}
+
+/* ---------- form pages ---------- */
+
+.form-page {
+    max-width: 620px;
+}
+
+.form-page.wide {
+    max-width: 880px;
+}
+
+/* ---------- filter bar ---------- */
+
+.filters {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: .9rem 1rem .25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- misc ---------- */
+
+hr {
+    border-color: var(--line);
+    opacity: 1;
+    margin: 1.5rem 0;
+}
+
+h6.section {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+h6.section i {
+    color: var(--ink-3);
+}
+
+.text-muted {
+    color: var(--ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-head {
+        flex-direction: column;
+    }
+
+    html {
+        font-size: 14px;
+    }
+}

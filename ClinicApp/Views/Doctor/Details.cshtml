@@ -1,0 +1,34 @@
+@model DoctorReadVM
+@using ClinicApp.Models
+
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Sub"] = $"Doctor #{Model.Id}";
+}
+
+@section PageActions {
+    @if (User.IsInRole(DbSeeder.AdminRole)) {
+        <a class="btn btn-secondary" asp-action="Update" asp-route-id="@Model.Id">Update</a>
+    }
+}
+
+<div class="panel form-page">
+    <div class="panel-head"><i class="bi bi-person-badge"></i> Profile</div>
+    <div class="panel-pad">
+        <dl class="facts row">
+            <dt class="col-4">Name</dt>
+            <dd class="col-8">@Model.Name</dd>
+
+            <dt class="col-4">Hired</dt>
+            <dd class="col-8 data">@Model.FormattedHireDate</dd>
+
+            <dt class="col-4">Years of service</dt>
+            <dd class="col-8 data">@Model.YearsOfService</dd>
+
+            <dt class="col-4">Salary</dt>
+            <dd class="col-8 data">@Model.Salary.ToString("N2")</dd>
+        </dl>
+    </div>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-action="Index">Back to doctors</a>

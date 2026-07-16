@@ -1,0 +1,31 @@
+@model List<SettingEditVM>
+
+@{
+    ViewData["Title"] = "System settings";
+    ViewData["Sub"] = "Bookings are validated against these values";
+}
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Setting</th>
+                <th>Value</th>
+                <th>What it does</th>
+                <th class="text-end"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model) {
+                <tr>
+                    <td><code>@s.Key</code></td>
+                    <td class="mono">@(string.IsNullOrWhiteSpace(s.Value) ? "—" : s.Value)</td>
+                    <td class="text-muted" style="font-size:.82rem">@s.Description</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-secondary" asp-action="Update" asp-route-id="@s.Id">Update</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

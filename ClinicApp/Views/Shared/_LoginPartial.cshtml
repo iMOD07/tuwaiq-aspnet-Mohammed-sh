@@ -1,0 +1,28 @@
+@using ClinicApp.Models
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<ul class="navbar-nav align-items-center">
+    @if (SignInManager.IsSignedIn(User)) {
+        var user = await UserManager.GetUserAsync(User);
+        var roles = user == null ? new List<string>() : (await UserManager.GetRolesAsync(user)).ToList();
+
+        <li class="nav-item me-3">
+            <span class="who">
+                <strong>@(user?.FullName ?? User.Identity!.Name)</strong>
+                <span class="status st-role">@(roles.Count > 0 ? roles[0] : "No role")</span>
+            </span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-sm btn-secondary">Sign out</button>
+            </form>
+        </li>
+    }
+    else {
+        <li class="nav-item">
+            <a class="btn btn-sm btn-primary" asp-controller="Account" asp-action="Login">Sign in</a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,77 @@
+@model DoctorFilteredListVM
+@using ClinicApp.Models
+
+@{
+    ViewData["Title"] = "Doctors";
+    ViewData["Sub"] = $"{Model.Filter.TotalRows} on staff";
+    var isAdmin = User.IsInRole(DbSeeder.AdminRole);
+}
+
+@section PageActions {
+    @if (isAdmin) {
+        <a class="btn btn-primary" asp-action="Add"><i class="bi bi-plus-lg"></i> Add doctor</a>
+    }
+}
+
+@Html.AntiForgeryToken()
+
+<partial name="_Filter" model="@Model.Filter" />
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Hired</th>
+                <th>Salary</th>
+                <th class="text-end"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Doctors.Count == 0) {
+                <tr><td colspan="5" class="empty">No doctors match that search.</td></tr>
+            }
+
+            @foreach (var d in Model.Doctors) {
+                <tr>
+                    <td class="mono">@d.Id</td>
+                    <td><a asp-action="Details" asp-route-id="@d.Id">@d.Name</a></td>
+                    <td class="mono">@d.FormattedHireDate</td>
+                    <td class="mono">@d.Salary.ToString("N2")</td>
+                    <td class="text-nowrap text-end">
+                        @if (isAdmin) {
+                            <a class="btn btn-sm btn-secondary" asp-action="Update" asp-route-id="@d.Id">Update</a>
+                            <button class="btn btn-sm btn-danger btn-js-delete" data-id="@d.Id">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="@Model.Filter" />
+
+@section Scripts {
+    <script>
+        $(".btn-js-delete").on("click", function () {
+            var id = $(this).data("id");
+            if (!confirm("Delete this doctor? Their appointments go too.")) return;
+
+            $.ajax({
+                url: "/Doctor/Delete/" + id,
+                type: "POST",
+                headers: { "RequestVerificationToken": $("input[name='__RequestVerificationToken']").val() },
+                success: () => { $(this).parents("tr").remove(); },
+                error: () => { alert("Couldn't delete that doctor."); }
+            });
+        });
+
+        $(".js-page-link").on("click", function () {
+            const page = $(this).data("page");
+            $("#doctor-filter-form #Page").val(page);
+            $("#doctor-filter-form").submit();
+        });
+    </script>
+}
